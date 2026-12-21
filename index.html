@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小説家のデジタル名刺</title>
+<meta name="claude:search" content="Web小説の書き手のためのデジタル名刺ページ。代表作のタイトル、キャッチコピー、読了目安時間を表紙イラスト入りの窓のような名刺カードに載せ、カクヨムとなろうの2つのボタンから作品ページへ飛べる。ほかの作品のカード一覧と、原稿用紙のマス目に縦書きした54字の物語のカードを横スクロールのカルーセルでめくれる。生成りの方眼紙にネイビーの縁取り、ピンク・イエロー・ミントのパステルを使ったステーショナリー風のポップなポートフォリオ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8f5ee;--grid:#e3e8f2;--navy:#34479a;--ink:#3d4156;--mute:#7a7e92;--pink:#f5b3c2;--yellow:#ffe283;--mint:#bfe5d5;--sky:#b3d3f7;--coral:#f29a7e;--white:#fffdf9}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:400 16px/1.85 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.note{font-size:13px;color:var(--mute)}
+.sec{display:inline-block;font:700 clamp(20px,2.4vw,24px)/1.3 "Zen Maru Gothic",sans-serif;color:var(--navy);background:var(--white);border:2px solid var(--navy);border-radius:999px;padding:6px 22px;margin-bottom:10px;box-shadow:3px 3px 0 var(--navy)}
+.lead{color:var(--mute);margin-bottom:24px}
+.arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:700;flex:none}
+.wave{display:block;width:100%;height:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.win{background:var(--white);border:2px solid var(--navy);border-radius:22px;overflow:hidden;box-shadow:7px 7px 0 var(--navy)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--pink);border-bottom:2px solid var(--navy)}
+.bar i{width:13px;height:13px;border-radius:50%;border:2px solid var(--navy)}
+.bar span{margin-left:auto;font-size:13px;font-weight:700;color:var(--navy)}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.art{background:#fff;border-right:2px solid var(--navy)}
+.art img{display:block;width:100%;height:auto}
+.info{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.who b{color:var(--navy);font-size:15px;font-weight:700}
+.title{font:700 clamp(26px,3.8vw,38px)/1.35 "Zen Maru Gothic",sans-serif;color:var(--navy);letter-spacing:.03em}
+.catch{font-size:15px;font-weight:700;color:#d2654b;margin-bottom:4px}
+.copy{font-size:clamp(15px,1.7vw,17px);color:var(--ink);white-space:pre-line}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{font-size:13px;font-weight:500;padding:3px 12px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);background:var(--white)}
+.meta .time{background:var(--yellow)}
+.reads{margin-top:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.read{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 10px 0 24px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.05em;transition:transform .2s}
+.read:hover{transform:translateY(-2px)}
+.read.sub{background:var(--white);color:var(--navy);border:2px solid var(--navy)}
+.read:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:700px){.card{grid-template-columns:1fr}.art{border-right:0;border-bottom:2px solid var(--navy)}.art img{aspect-ratio:4/5;object-fit:cover;object-position:top}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <article class="win">
+      <div class="bar" aria-hidden="true"><i style="background:#f28a8a"></i><i style="background:var(--yellow)"></i><i style="background:var(--mint)"></i><span>works.txt</span></div>
+      <div class="card">
+        <div class="art"><img src="cupid.jpg" alt="「キューピッドは矢を射ない」の表紙イラスト。縁結び課の名札を下げ、赤いケーブルを手にした黒髪の青年" width="1000" height="1415"></div>
+        <div class="info">
+          <div class="who"><span class="arrow" style="width:22px;height:22px;background:var(--pink);font-size:12px">✎</span><span><b id="pen"></b>　<span id="genre"></span></span></div>
+          <div><p class="catch" id="catch"></p>
+          <h1 class="title" id="title"></h1></div>
+          <p class="copy" id="copy"></p>
+          <div class="meta" id="meta"></div>
+          <div class="reads" id="reads"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 15 0 30 8 T 60 8 T 90 8 T 120 8 T 150 8 T 180 8 T 210 8 T 240 8 T 270 8 T 300 8 T 330 8 T 360 8 T 390 8 T 420 8 T 450 8 T 480 8 T 510 8 T 540 8 T 570 8 T 600 8 T 630 8 T 660 8 T 690 8 T 720 8 T 750 8 T 780 8 T 810 8 T 840 8 T 870 8 T 900 8 T 930 8 T 960 8 T 990 8 T 1020 8 T 1050 8 T 1080 8 T 1110 8 T 1140 8 T 1170 8 T 1200 8" fill="none" stroke="#f29a7e" stroke-width="2.5"/></svg>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.w{display:flex;flex-direction:column;background:var(--white);color:var(--ink);border:2px solid var(--navy);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:5px 5px 0 var(--navy);transition:transform .2s,box-shadow .2s}
+.w .head{display:flex;flex-wrap:wrap;gap:6px}
+.w .site{font-size:12px;font-weight:700;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:1px 10px}
+.w .body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.w h3{font:700 17px/1.6 "Zen Maru Gothic",sans-serif;color:var(--navy)}
+.w p{font-size:14px;color:var(--mute)}
+.w .m{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:6px}
+.w .m span{font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy)}
+.w .m .t{background:var(--yellow)}
+.w .tg{font-size:13px;color:var(--navy);opacity:.75;line-height:1.7}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;padding-top:4px}
+.wb{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:0 6px 0 14px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:transform .2s}
+.wb.sub{background:var(--white);color:var(--navy);border:2px solid var(--navy)}
+.wb .arrow{width:24px;height:24px;font-size:13px}
+.wb:hover{transform:translateY(-2px)}
+.wb:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.w.wip{box-shadow:5px 5px 0 #34479a55;border-style:dashed}
+.w.wip .m .t{background:var(--white)}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec">ほかの作品</h2>
+    <p class="lead">気になった一作からどうぞ。</p>
+    <div class="grid" id="works"></div>
+  </div>
+</section>
+
+<style>
+.short{background:var(--pink);border-block:2px solid var(--navy)}
+.short .lead{color:var(--navy)}
+.sgrid{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10px 14px 4px;margin:0 -4px;scrollbar-width:none}
+.sgrid::-webkit-scrollbar{display:none}
+.ts{container-type:inline-size;margin:0;flex:0 0 min(84%,330px);scroll-snap-align:start}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.shead .lead{margin:0}
+.nav{display:flex;align-items:center;gap:10px}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:var(--white);color:var(--navy);font:700 18px "Zen Maru Gothic",sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--navy)}
+.nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.nav button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.nav button:disabled{opacity:.35;cursor:default}
+.count{min-width:56px;text-align:center;font-weight:700;color:var(--navy)}
+.ts-sheet{--cell:calc(100cqi / 10.9);font-size:var(--cell);background:#fffefb;border:2px solid var(--navy);border-radius:18px;box-shadow:5px 5px 0 var(--navy);padding:calc(var(--cell)*.9) 0 calc(var(--cell)*.75);display:flex;flex-direction:column;align-items:center;gap:calc(var(--cell)*.55)}
+.ts-frame{border:1.5px solid var(--navy);padding:calc(var(--cell)*.28)}
+.ts-grid{display:grid;grid-template-rows:repeat(9,var(--cell));grid-template-columns:repeat(6,var(--cell));grid-auto-flow:column;direction:rtl;column-gap:calc(var(--cell)*.5)}
+.ts-cell{direction:ltr;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;border:1px solid #c9d3ea;margin:0 0 -1px;font:600 .55em/1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;color:#555a6e}
+.ts-cell.p{align-items:flex-start;justify-content:flex-start;padding:.2em}
+.ts-foot{width:calc(var(--cell)*9.06);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ts-title{font:700 calc(var(--cell)*.44)/1.3 "Zen Maru Gothic",sans-serif;color:var(--navy);letter-spacing:.06em}
+.ts-author{font-size:calc(var(--cell)*.32);color:var(--mute);letter-spacing:.12em}
+.ts-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<section class="band short">
+  <div class="wrap">
+    <h2 class="sec">54字の物語</h2>
+    <div class="shead">
+      <p class="lead">9×6マスにおさまる、ひと息で読める物語。横にスワイプしてどうぞ。</p>
+      <div class="nav"><button type="button" id="sPrev" aria-label="前の作品">←</button><span class="count" id="sCount" aria-live="polite"></span><button type="button" id="sNext" aria-label="次の作品">→</button></div>
+    </div>
+    <div class="sgrid" id="shorts" tabindex="0" aria-label="54字の物語の一覧"></div>
+  </div>
+</section>
+
+<style>
+.about{padding-bottom:clamp(48px,7vw,88px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.about .box{background:var(--white);border:2px solid var(--navy);border-radius:20px;padding:22px 24px;box-shadow:5px 5px 0 var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:13px;font-weight:700;padding:3px 13px;border-radius:999px;color:var(--navy);border:1.5px solid var(--navy)}
+.links{display:grid;gap:12px;align-content:start}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 10px 0 22px;border-radius:999px;border:2px solid var(--navy);background:var(--white);text-decoration:none;color:var(--navy);font-weight:700;box-shadow:3px 3px 0 var(--navy);transition:transform .2s}
+.links a:hover{transform:translate(-1px,-1px)}
+.links a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.links small{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
+footer{padding:8px 16px 40px;text-align:center;font-size:13px;color:var(--navy);font-weight:500}
+@media(max-width:700px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about">
+  <div class="wrap">
+    <div>
+      <h2 class="sec">この作者について</h2>
+      <div class="box"><p id="bio"></p><div class="tags" id="tags"></div></div>
+    </div>
+    <div class="links" id="links" style="padding-top:62px"></div>
+  </div>
+</section>
+
+<script>
+{
+  // ここを書き換えると名刺の内容が変わります
+  const D = {
+    pen: "あなご",
+    genre: "Web小説書き",
+    title: "キューピッドは矢を射ない",
+    copy: "天界の縁結び課は、いまや赤いケーブルを繋ぐサーバールーム。前任者の退職後、ひとりで業務を回していたサエキのもとに、ある日ようやく新人が配属された。\n※手順書形式で進むお仕事ファンタジー短編です。",
+    catch: "【急募】縁結び課スタッフ・未経験歓迎！ アットホームな職場です♪",
+    chars: 7187,
+    tags: ["短編", "現代ファンタジー", "お仕事", "コメディ", "ブロマンス", "先輩後輩"],
+    k: "https://kakuyomu.jp/works/11054822668471308410",
+    n: "https://ncode.syosetu.com/n1308nc/",
+    works: [
+      { t: "毎朝わたしを忘れる王子と、忘れられない恋", c: "好きな人に、毎朝忘れられています。", chars: 35015, st: "完結", g: "恋愛", tg: ["異世界恋愛", "身分差", "記憶喪失", "純愛", "切ない", "ハッピーエンド"], bg: "#f5b3c2", k: "https://kakuyomu.jp/works/11054822668401812987", n: "https://ncode.syosetu.com/n0621nc/" },
+      { t: "オカルト部の岡田くんと非科学青春 ―顔がいいので概ね許す―", c: "超能力者が四人。常識人が一人。なお、常識人は自己申告である。", chars: 20634, st: "連載中", g: "現代ファンタジー", tg: ["コメディ", "超能力", "学園", "部活動", "会話劇"], bg: "#bfe5d5", k: "https://kakuyomu.jp/works/11054822668583377043", n: "https://ncode.syosetu.com/n4311nc/" },
+      { t: "ざまぁ、あります。", c: "いい「ざまぁ」、入ってますよ。※爽快感には個人差がございます。", chars: 9528, st: "短編", g: "異世界ファンタジー", tg: ["ざまぁ", "追放", "婚約破棄", "コメディ", "会話劇", "お仕事"], bg: "#ffe283", k: "https://kakuyomu.jp/works/11054822669112483659", n: "https://ncode.syosetu.com/n2831nd/" }
+    ],
+    shorts: [
+      { t: "余り一", s: "お別れの日、思い出を等分した。ぴたりと割り切れた。けれど別れ際に見せた彼の笑顔が、ひとつだけ余ってしまった。" },
+      { t: "整数解", s: "「諦めなよ」友達が言った。「まだ割りきれない」ノートに数式を殴り書く。余りはいつも、あの子への気持ちだった。" },
+      { t: "ふたりの差", s: "わたし「指輪や約束を捨てたって未だ好きなの。全部練り直す」彼「指輪の約束を捨てて全部やり直す。好きだったな」" },
+      { t: "午後のひととき", s: "「困った話ですわ」そっとカップに手を伸ばす。「私もう無理ですわ。たまりませんわ」源さんはワンカップを呷った。" },
+      { t: "お見送り", s: "大きくなったね。あんなに小さくて、散歩のたびに駆け回っていたのに。進学おめでとう。年老いた僕は尻尾を振った。" },
+      { t: "五十五文字目", s: "君から届いた最後の手紙は濡れていた。末尾がポツリと滲んでいる。僕は、どんな一字を選べばいいのだろう。「愛して" },
+      { t: "カッコつけの強がり", s: "「大丈夫。別に寂しくなんかないよ」格好をつけるために、カッコをつけた。本音には、いつまでもカッコがつかない。" },
+      { t: "告白未遂", s: "君が好きです。僕と付き合って下さい。頭の中では平気で言えたのに。彼女を前にすると、どうにもカッコがつかない。" },
+      { t: "同音異心", s: "「もういいよ」困ったように彼女が笑う。「二度と裏切らない」泣いて誓う僕の手はそっとほどかれた。「もういいよ」" },
+      { t: "お呪い", s: "お願い。あの子の隣でそんな顔して笑わないで。私を置いて幸せにならないで。呪いをかけた。もう、願いは叶わない。" },
+      { t: "未校正", s: "誤字だよ。姉さんが指差した。分かってる。でももう変えれない。母さんに叱られた僕の嘘は誤解だ。夕方の鐘が鳴る。" },
+      { t: "恋愛相談", s: "「振られちゃいました。あんなに側にいたのに。夜道だっていつも僕が守っていたのに……」「それは、きみが悪いな」" },
+      { t: "音楽の嗜み", s: "趣味は音楽です。ピアノを少しかじっていました。最近フルートにも手を出しましたが……なめてました。苦いですね。" },
+      { t: "再読", s: "おかえり。また会えたね。五十四文字しかない、僕の命。君と繋がるこの時間。ねえ、まだ行かないで。また最初から。" }
+    ],
+    bio: "ファンタジーやブロマンス、少し変わった仕掛けのある短編を書いています。読み終わったあとに、ひとつ気づきが残る話が好きです。",
+    style: [["ファンタジー", "#f5b3c2"], ["ブロマンス", "#b3d3f7"], ["会話劇コメディ", "#ffe283"], ["54字の物語", "#bfe5d5"]],
+    links: [
+      { n: "カクヨム", d: "@anago7575", u: "https://kakuyomu.jp/users/anago7575" },
+      { n: "小説家になろう", d: "マイページ", u: "https://mypage.syosetu.com/2107677/" },
+      { n: "X", d: "@a7575anago", u: "https://x.com/a7575anago" }
+    ]
+  };
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+  const mins = n => Math.max(1, Math.round(n / 500));
+  const blob = col => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M52 6c18 0 36 12 40 30s-6 40-24 50S28 96 16 80 4 40 16 24 34 6 52 6z" fill="${col}" stroke="#34479a" stroke-width="3"/><circle cx="42" cy="44" r="4" fill="#34479a"/><circle cx="58" cy="44" r="4" fill="#34479a"/></svg>`;
+
+  $("pen").textContent = D.pen;
+  $("genre").textContent = D.genre;
+  $("catch").textContent = D.catch;
+  $("title").textContent = D.title;
+  $("copy").textContent = D.copy;
+  const btns = (o, cls) => [["カクヨム", o.k], ["小説家になろう", o.n]].filter(x => x[1])
+    .map(([nm, u], i) => `<a class="${cls}${i ? " sub" : ""}" href="${esc(u)}" target="_blank" rel="noopener"><span>${nm}</span><span class="arrow">→</span></a>`).join("");
+  $("reads").innerHTML = btns(D, "read");
+  $("meta").innerHTML = `<span class="time">読了目安 約${mins(D.chars)}分</span><span>${D.chars.toLocaleString()}字</span>` +
+    D.tags.map(t => `<span>${esc(t)}</span>`).join("");
+
+  $("works").innerHTML = D.works.map(w => {
+    const time = w.wip ? "執筆中" : `読了目安 約${mins(w.chars)}分`;
+    return `<article class="w${w.wip ? " wip" : ""}">` +
+      `<div class="body"><div class="head"><span class="site" style="background:${w.bg}">${esc(w.st)}</span><span class="site">${esc(w.g)}</span></div><h3>${esc(w.t)}</h3><p>${esc(w.c)}</p>` +
+      `<p class="tg">${(w.tg || []).map(t => "#" + esc(t)).join("　")}</p>` +
+      (w.wip || w.chars ? `<div class="m"><span class="t">${time}</span>${w.chars ? `<span>${w.chars.toLocaleString()}字</span>` : ""}</div>` : "") +
+      (w.wip ? "" : `<div class="wl">${btns(w, "wb")}</div>`) + `</div></article>`;
+  }).join("");
+
+  const PUNCT = new Set(["、", "。", "，", "．"]);
+  $("shorts").innerHTML = D.shorts.map(x => {
+    const ch = Array.from(x.s).slice(0, 54);
+    while (ch.length < 54) ch.push("");
+    return `<figure class="ts"><div class="ts-sheet"><div class="ts-frame"><div class="ts-grid" aria-hidden="true">` +
+      ch.map(c => `<span class="ts-cell${PUNCT.has(c) ? " p" : ""}">${esc(c)}</span>`).join("") +
+      `</div></div><figcaption class="ts-foot"><span class="ts-title">${esc(x.t)}</span><span class="ts-author">${esc(D.pen)}</span></figcaption></div>` +
+      `<p class="ts-sr">${esc(x.s)}</p></figure>`;
+  }).join("");
+
+  {
+    const sc = $("shorts"), items = () => [...sc.children];
+    const idx = () => {
+      const l = sc.scrollLeft; let best = 0, d = Infinity;
+      items().forEach((el, i) => { const x = Math.abs(el.offsetLeft - sc.offsetLeft - l); if (x < d) { d = x; best = i; } });
+      return best;
+    };
+    const upd = () => {
+      const i = idx(), n = items().length, end = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4;
+      $("sCount").textContent = `${end ? n : i + 1} / ${n}`;
+      $("sPrev").disabled = sc.scrollLeft <= 4;
+      $("sNext").disabled = end;
+    };
+    const go = d => { const t = items()[Math.max(0, Math.min(items().length - 1, idx() + d))]; sc.scrollTo({ left: t.offsetLeft - sc.offsetLeft, behavior: "smooth" }); };
+    $("sPrev").addEventListener("click", () => go(-1));
+    $("sNext").addEventListener("click", () => go(1));
+    sc.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } if (e.key === "ArrowRight") { e.preventDefault(); go(1); } });
+    let tm; sc.addEventListener("scroll", () => { clearTimeout(tm); tm = setTimeout(upd, 60); });
+    const ro = new ResizeObserver(upd); ro.observe(sc);
+    upd();
+  }
+
+  $("bio").textContent = D.bio;
+  $("tags").innerHTML = D.style.map(([t, c]) => `<span style="background:${c}">${esc(t)}</span>`).join("");
+  $("links").innerHTML = D.links.map(l =>
+    `<a href="${esc(l.u)}" target="_blank" rel="noopener"><span>${esc(l.n)}</span><small>${esc(l.d)}</small><span class="arrow">→</span></a>`).join("");
+
+}
+</script>
+</body>
+</html>
